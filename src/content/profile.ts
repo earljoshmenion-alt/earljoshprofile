@@ -1,6 +1,8 @@
 // Single source of truth for the portfolio's content.
 // Edit text, projects and skills here; the components read from this file.
 
+import type { StaticImageData } from "next/image";
+
 export const profile = {
   name: "Earl Josh G. Menion",
   shortName: "Earl Menion",
@@ -42,6 +44,13 @@ export type Project = {
   role: string;
   result: string;
   repo: string;
+  /**
+   * Optional real screenshot. When set it replaces the interactive demo in the
+   * project's browser frame. Import the image at the top of this file, e.g.
+   *   import comegShot from "@/assets/projects/comeg.png";
+   *   screenshot: { src: comegShot, alt: "Comeg job sheet console" },
+   */
+  screenshot?: { src: StaticImageData; alt: string };
   /** Optional: adds an "Architecture & Details" button that opens the drawer. */
   caseStudy?: CaseStudy;
 };
@@ -146,9 +155,72 @@ export const spokenLanguages = [
 ];
 
 export const sections = [
-  { id: "projects", label: "Projects", long: "Selected Projects" },
+  { id: "projects", label: "Work", long: "Selected Work" },
   { id: "skills", label: "Skills", long: "Skills" },
   { id: "experience", label: "Experience", long: "Experience & Education" },
   { id: "about", label: "About", long: "About Me" },
   { id: "contact", label: "Contact", long: "Contact" },
 ] as const;
+
+// Pins on the "Shipped across Caraga" map. Coordinates are approximate town
+// centers; the map is a diagram, not to scale. Only places the portfolio's own
+// copy confirms are pinned. Add E-HYDRO (or Eving Foodies, Puteri Sari) here
+// once you want their locations shown.
+export type Place = {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  note: string;
+  href: string;
+  cta: string;
+  kind: "project" | "home";
+  labelPlacement: "right" | "below";
+};
+
+export const places: Place[] = [
+  {
+    id: "surigao",
+    name: "Surigao City",
+    lat: 9.79,
+    lon: 125.49,
+    note: "Comeg Work Station · HQ",
+    href: "#project-comeg",
+    cta: "Project",
+    kind: "project",
+    labelPlacement: "right",
+  },
+  {
+    id: "siargao",
+    name: "Siargao Island",
+    lat: 9.79,
+    lon: 126.15,
+    note: "Comeg Work Station · branch",
+    href: "#project-comeg",
+    cta: "Project",
+    kind: "project",
+    labelPlacement: "below",
+  },
+  {
+    id: "kitcharao",
+    name: "Kitcharao",
+    lat: 9.46,
+    lon: 125.57,
+    note: "Hometown",
+    href: "#about",
+    cta: "About",
+    kind: "home",
+    labelPlacement: "right",
+  },
+  {
+    id: "butuan",
+    name: "Butuan City",
+    lat: 8.95,
+    lon: 125.54,
+    note: "TTS Graduation App · CHCI internship",
+    href: "#project-tts-grad",
+    cta: "Project",
+    kind: "project",
+    labelPlacement: "right",
+  },
+];

@@ -5,7 +5,7 @@ import { profile, sections } from "@/content/profile";
 import { useUI } from "./ui-provider";
 
 const iconButton =
-  "touch-target inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-accent";
+  "touch-target inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink";
 
 export function Header() {
   const ui = useUI();
@@ -39,77 +39,58 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-[68px] w-full border-b border-line bg-canvas/90 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Brand monogram + availability */}
-          <a
-            href="#top"
-            className="touch-target group inline-flex shrink-0 items-center gap-3"
-            aria-label={`${profile.name}, back to top`}
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent font-display text-xs font-extrabold tracking-tight text-accent-ink">
-              {profile.monogram}
-            </span>
-            <span className="flex flex-col">
-              <span className="font-display text-sm font-bold tracking-tight whitespace-nowrap text-ink sm:text-base">
-                {profile.shortName}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium whitespace-nowrap text-ink-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                Open to work
-              </span>
+      <header className="sticky top-0 z-40 w-full border-b border-line bg-canvas">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+          <a href="#top" className="touch-target inline-flex shrink-0 items-center gap-3" aria-label={`${profile.name}, back to top`}>
+            <span className="font-display text-2xl leading-none text-ink">{profile.shortName}</span>
+            <span className="hidden items-center gap-1.5 font-mono text-xs text-ink-muted sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              Open to work
             </span>
           </a>
 
-          {/* Segmented pill navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-1 rounded-full border border-line bg-surface/80 p-1 lg:flex"
-          >
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             {sections.map(({ id, label }) => (
               <a
                 key={id}
                 href={`#${id}`}
                 aria-current={activeSection === id ? "true" : undefined}
-                className="inline-flex min-h-[40px] items-center justify-center rounded-full px-3.5 text-sm font-medium whitespace-nowrap text-ink-muted transition-colors hover:text-ink aria-[current=true]:bg-accent aria-[current=true]:font-bold aria-[current=true]:text-accent-ink"
+                className="inline-flex min-h-[40px] items-center px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-[current=true]:text-ink aria-[current=true]:underline aria-[current=true]:decoration-accent aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-[10px]"
               >
                 {label}
               </a>
             ))}
           </nav>
 
-          {/* Palette, theme, CTA, mobile trigger */}
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => ui.openOverlay({ kind: "palette" })}
-              aria-label="Open command palette (Ctrl+K)"
-              className="touch-target hidden items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-accent sm:inline-flex"
+              aria-label={`Open command palette (${ui.shortcutLabel})`}
+              className="touch-target hidden items-center gap-2 rounded-full border border-line px-3.5 text-sm text-ink-muted transition-colors hover:border-ink hover:text-ink sm:inline-flex"
             >
               <span>Search</span>
-              <kbd className="rounded border border-line bg-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
-                ⌘K
-              </kbd>
+              <kbd className="font-mono text-[11px]">{ui.shortcutLabel}</kbd>
             </button>
 
             <button type="button" onClick={ui.toggleTheme} aria-label="Toggle color theme" className={iconButton}>
-              {ui.lightMode ? (
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              ) : (
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+              {ui.darkMode ? (
+                <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="4" />
                   <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
               )}
             </button>
 
             <a
               href="#contact"
-              className="touch-target hidden items-center justify-center rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-canvas transition-opacity hover:opacity-90 sm:inline-flex"
+              className="touch-target hidden items-center justify-center rounded-full bg-ink px-4 text-sm font-medium whitespace-nowrap text-canvas transition-opacity hover:opacity-85 sm:inline-flex"
             >
-              Hire Me →
+              Hire me
             </a>
 
             <button
@@ -121,12 +102,12 @@ export function Header() {
               className={`${iconButton} lg:hidden`}
             >
               {ui.menuOpen ? (
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 8h16M4 16h16" />
                 </svg>
               )}
             </button>
@@ -143,28 +124,28 @@ export function Header() {
       <div
         id="mobile-nav-drawer"
         hidden={!ui.menuOpen}
-        className="fixed inset-x-0 top-[68px] z-30 border-b border-line-strong bg-surface/95 shadow-2xl backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 top-[66px] z-30 border-b border-line bg-canvas shadow-2xl lg:hidden"
       >
-        <div className="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6">
-          <nav aria-label="Mobile section navigation" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {sections.map(({ id, label }, index) => (
+        <div className="mx-auto max-w-7xl px-4 pt-2 pb-6 sm:px-6">
+          <nav aria-label="Mobile section navigation" className="divide-y divide-line">
+            {sections.map(({ id, label }) => (
               <a
                 key={id}
                 href={`#${id}`}
                 onClick={ui.closeMenu}
-                className={`touch-target flex items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-sm font-medium text-ink hover:border-accent ${
-                  index === sections.length - 1 ? "sm:col-span-2" : ""
-                }`}
+                className="touch-target flex items-center justify-between py-3 font-display text-3xl text-ink"
               >
-                <span>{id === "about" ? "About Me" : label}</span>
-                <span className="font-mono text-xs text-ink-muted">{String(index + 1).padStart(2, "0")}</span>
+                <span>{label}</span>
+                <span aria-hidden="true" className="font-sans text-base text-ink-muted">
+                  →
+                </span>
               </a>
             ))}
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+          <div className="mt-4 flex flex-wrap gap-2">
             {[
-              { label: "Search (⌘K)", onClick: () => ui.openOverlay({ kind: "palette" }) },
+              { label: `Search (${ui.shortcutLabel})`, onClick: () => ui.openOverlay({ kind: "palette" }) },
               { label: `Motion: ${ui.reducedMotion ? "Reduced" : "Standard"}`, onClick: ui.toggleReducedMotion },
               { label: "HCI Spec", onClick: () => ui.openOverlay({ kind: "hci" }) },
             ].map((action) => (
@@ -172,7 +153,7 @@ export function Header() {
                 key={action.label}
                 type="button"
                 onClick={action.onClick}
-                className="touch-target inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-surface-alt px-3 py-2.5 font-mono text-xs font-semibold text-ink"
+                className="touch-target inline-flex flex-1 items-center justify-center rounded-full border border-line px-3 font-mono text-xs whitespace-nowrap text-ink"
               >
                 {action.label}
               </button>

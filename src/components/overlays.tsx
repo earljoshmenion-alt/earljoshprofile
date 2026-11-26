@@ -50,13 +50,14 @@ function CommandPalette() {
   };
 
   const commands: Command[] = [
-    { label: "Go to: 01. Selected Projects", meta: "Section", run: go("projects") },
-    { label: "Go to: 02. Skills", meta: "Section", run: go("skills") },
-    { label: "Go to: 03. Experience & Education", meta: "Section", run: go("experience") },
-    { label: "Go to: 04. About Me", meta: "Section", run: go("about") },
-    { label: "Go to: 05. Contact", meta: "Section", run: go("contact") },
+    { label: "Go to: Shipped across Caraga (map)", meta: "Section", run: go("map") },
+    { label: "Go to: Selected Work", meta: "Section", run: go("projects") },
+    { label: "Go to: Skills", meta: "Section", run: go("skills") },
+    { label: "Go to: Experience & Education", meta: "Section", run: go("experience") },
+    { label: "Go to: About Me", meta: "Section", run: go("about") },
+    { label: "Go to: Contact", meta: "Section", run: go("contact") },
     { label: "Extra: View / Print ATS Resume (CV)", meta: "PDF Ready", run: () => ui.openOverlay({ kind: "resume" }) },
-    { label: "Action: Toggle Dark / High-Contrast Light Theme", meta: "Accessibility", run: thenClose(ui.toggleTheme) },
+    { label: "Action: Toggle Light / Dark Theme", meta: "Accessibility", run: thenClose(ui.toggleTheme) },
     { label: "Action: Toggle Reduced Motion", meta: "Accessibility", run: thenClose(ui.toggleReducedMotion) },
     { label: "Action: Open HCI & WCAG 2.2 AA Design Spec", meta: "Audit", run: () => ui.openOverlay({ kind: "hci" }) },
     {
@@ -136,7 +137,7 @@ function HciModal() {
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
           <div>
             <p className="font-mono text-xs font-semibold text-secondary">HUMAN-COMPUTER INTERACTION AUDIT</p>
-            <h2 id="hci-modal-title" className="mt-1 font-display text-2xl font-bold text-ink">
+            <h2 id="hci-modal-title" className="mt-1 font-display text-3xl font-normal text-ink">
               Usability &amp; WCAG 2.2 AA+ Spec
             </h2>
           </div>
@@ -174,7 +175,7 @@ function ResumeModal() {
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
           <div>
             <p className="font-mono text-xs font-semibold text-secondary">ATS-FRIENDLY CURRICULUM VITAE</p>
-            <h2 id="resume-modal-title" className="mt-1 font-display text-2xl font-bold text-ink">
+            <h2 id="resume-modal-title" className="mt-1 font-display text-3xl font-normal text-ink">
               {profile.name}
             </h2>
             <p className="mt-1 font-mono text-xs text-ink-muted">
@@ -280,7 +281,7 @@ function CaseStudyDrawer({ projectId }: { projectId: string }) {
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto p-6 sm:p-8">
-          <h2 id="drawer-title" className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h2 id="drawer-title" className="font-display text-3xl font-normal text-ink sm:text-3xl">
             {project.title}
           </h2>
           <div className="space-y-5 text-sm leading-relaxed text-ink-muted">

@@ -1,4 +1,5 @@
 import { About } from "@/components/about";
+import { CaragaMap } from "@/components/caraga-map";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
@@ -22,6 +23,7 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <CaragaMap />
         <Projects />
         <Skills />
         <Experience />

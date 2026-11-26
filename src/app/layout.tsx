@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { UIProvider } from "@/components/ui-provider";
 import { profile } from "@/content/profile";
 import "./globals.css";
@@ -9,10 +9,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const serif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} antialiased`}
+      className={`${inter.variable} ${serif.variable} ${jetbrains.variable} antialiased`}
     >
       <body className="font-sans selection:bg-accent selection:text-accent-ink">
         <UIProvider>{children}</UIProvider>

@@ -1,20 +1,19 @@
 import type { ReactNode } from "react";
+import { Reveal } from "./reveal";
 
 type Entry = {
   period: string;
-  periodTone: "accent" | "secondary";
   place: string;
   title: string;
   org: string;
   points: ReactNode[];
 };
 
-const B = ({ children }: { children: ReactNode }) => <strong className="font-semibold text-ink">{children}</strong>;
+const B = ({ children }: { children: ReactNode }) => <span className="text-ink">{children}</span>;
 
 const entries: Entry[] = [
   {
-    period: "Jan 2026 – Jun 2026",
-    periodTone: "accent",
+    period: "Jan – Jun 2026",
     place: "Butuan City",
     title: "OJT Intern",
     org: "Center for Human Computer Interaction",
@@ -34,7 +33,6 @@ const entries: Entry[] = [
   },
   {
     period: "2025 – 2026",
-    periodTone: "accent",
     place: "Caraga, PH",
     title: "Full-Stack & Web Developer",
     org: "Client & Personal Projects",
@@ -51,7 +49,6 @@ const entries: Entry[] = [
   },
   {
     period: "2022 – 2026",
-    periodTone: "secondary",
     place: "Ampayon, Butuan",
     title: "BS in Information Systems",
     org: "Caraga State University",
@@ -69,45 +66,35 @@ const entries: Entry[] = [
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="border-b border-line py-14 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-10">
-          <p className="mb-1.5 text-xs font-semibold tracking-wider text-secondary uppercase">03 • Track Record</p>
-          <h2 id="experience-heading" className="font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
-            Experience &amp; Education
+    <section id="experience" aria-labelledby="experience-heading" className="border-b border-line">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+        <Reveal>
+          <h2 id="experience-heading" className="font-display text-5xl leading-[0.98] tracking-[-0.01em] text-ink sm:text-6xl">
+            Experience &amp; <em>education</em>
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {entries.map((entry) => {
-            const accent = entry.periodTone === "accent";
-            return (
-              <article key={entry.title} className="bento-card p-6">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold text-ink ${
-                      accent ? "border-accent/30 bg-accent-soft" : "border-secondary/30 bg-secondary-soft"
-                    }`}
-                  >
-                    {entry.period}
-                  </span>
-                  <span className="font-mono text-xs text-ink-muted">{entry.place}</span>
+        <ol className="mt-14 border-t border-line">
+          {entries.map((entry) => (
+            <li key={entry.title} className="border-b border-line">
+              <Reveal className="grid grid-cols-1 gap-4 py-10 sm:grid-cols-12 sm:gap-8">
+                <div className="sm:col-span-3">
+                  <p className="font-mono text-sm text-ink">{entry.period}</p>
+                  <p className="mt-1 font-mono text-xs text-ink-muted">{entry.place}</p>
                 </div>
-                <h3 className="font-display text-xl font-bold text-ink">{entry.title}</h3>
-                <p className="mt-1 font-mono text-xs text-secondary">{entry.org}</p>
-                <ul
-                  className={`mt-4 list-disc space-y-2.5 pl-5 text-sm text-ink-muted ${
-                    accent ? "marker:text-accent" : "marker:text-secondary"
-                  }`}
-                >
-                  {entry.points.map((point, i) => (
-                    <li key={i}>{point}</li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+                <div className="sm:col-span-9 lg:col-span-7">
+                  <h3 className="font-display text-3xl leading-tight text-ink sm:text-4xl">{entry.title}</h3>
+                  <p className="mt-1 text-base text-ink-muted">{entry.org}</p>
+                  <ul className="mt-5 list-disc space-y-2.5 pl-5 text-base leading-relaxed text-ink-muted marker:text-line-strong">
+                    {entry.points.map((point, i) => (
+                      <li key={i}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

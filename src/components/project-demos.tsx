@@ -108,7 +108,7 @@ function TtsDemo() {
               <span
                 key={i}
                 style={{ animationDelay: bar.delay }}
-                className={`w-1 rounded-full bg-secondary ${bar.height} ${speaking ? "voice-bar-live" : "opacity-60"}`}
+                className={`w-1 rounded-full ${bar.height} ${speaking ? "voice-bar-live bg-accent" : "bg-line-strong"}`}
               />
             ))}
           </div>

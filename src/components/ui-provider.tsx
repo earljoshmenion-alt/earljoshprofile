@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import type { ProjectCategory } from "@/content/profile";
@@ -22,8 +23,10 @@ export type Overlay =
 export type CategoryFilter = "ALL" | ProjectCategory;
 
 type UIContextValue = {
-  lightMode: boolean;
+  darkMode: boolean;
   toggleTheme: () => void;
+  /** "⌘K" on Apple devices, "Ctrl K" elsewhere. */
+  shortcutLabel: string;
   reducedMotion: boolean;
   toggleReducedMotion: () => void;
 
@@ -59,8 +62,32 @@ function prefersReducedMotion(manual: boolean) {
   return manual || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+function subscribeSystemTheme(onChange: () => void) {
+  const mq = window.matchMedia(DARK_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+const noopSubscribe = () => () => {};
+
 export function UIProvider({ children }: { children: ReactNode }) {
-  const [lightMode, setLightMode] = useState(false);
+  // Theme: follow the OS until the visitor picks one with the toggle.
+  const systemDark = useSyncExternalStore(
+    subscribeSystemTheme,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  );
+  const [themeOverride, setThemeOverride] = useState<"light" | "dark" | null>(null);
+  const darkMode = themeOverride ? themeOverride === "dark" : systemDark;
+
+  const shortcutLabel = useSyncExternalStore(
+    noopSubscribe,
+    () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K"),
+    () => "Ctrl K",
+  );
+
   const [reducedMotion, setReducedMotion] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -81,10 +108,13 @@ export function UIProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    const isLight = document.documentElement.classList.toggle("light-mode");
-    setLightMode(isLight);
-    toast(isLight ? "High-contrast light mode enabled" : "Obsidian dark mode enabled");
-  }, [toast]);
+    const next = darkMode ? "light" : "dark";
+    const html = document.documentElement;
+    html.classList.toggle("light-mode", next === "light");
+    html.classList.toggle("dark-mode", next === "dark");
+    setThemeOverride(next);
+    toast(next === "dark" ? "Dark mode on" : "Light mode on");
+  }, [darkMode, toast]);
 
   const toggleReducedMotion = useCallback(() => {
     const isReduced = document.documentElement.classList.toggle("reduced-motion");
@@ -197,8 +227,9 @@ export function UIProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<UIContextValue>(
     () => ({
-      lightMode,
+      darkMode,
       toggleTheme,
+      shortcutLabel,
       reducedMotion,
       toggleReducedMotion,
       menuOpen,
@@ -218,8 +249,9 @@ export function UIProvider({ children }: { children: ReactNode }) {
       toast,
     }),
     [
-      lightMode,
+      darkMode,
       toggleTheme,
+      shortcutLabel,
       reducedMotion,
       toggleReducedMotion,
       menuOpen,

@@ -1,40 +1,68 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   COLOR TOKENS: Obsidian dark (default) + high-contrast light
+   COLOR TOKENS
+   Light by default, dark when the OS prefers it; the header toggle forces
+   either with html.light-mode / html.dark-mode.
+   One accent ("lagoon"), used sparingly.
    ========================================================================== */
 :root {
-  --bg-canvas: #0a0a0c;
-  --bg-surface: #131418;
-  --bg-surface-alt: #1a1c23;
-  --bg-footer: #0f1014;
-  --text-ink: #f4f4f6;
-  --text-muted: #a1a1aa;
-  --accent: #d4ff02;
-  --accent-ink: #0a0a0c;
-  --accent-soft: rgba(212, 255, 2, 0.14);
-  --secondary: #00e5ff;
-  --secondary-ink: #0a0a0c;
-  --secondary-soft: rgba(0, 229, 255, 0.14);
-  --border-subtle: #242731;
-  --border-strong: #373b4a;
+  color-scheme: light;
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f1f2;
+  --bg-footer: #f1f1f2;
+  --text-ink: #111113;
+  --text-muted: #5a5a63;
+  --accent: #0a7a65;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(10, 122, 101, 0.1);
+  --secondary: #5a5a63;
+  --secondary-ink: #ffffff;
+  --secondary-soft: rgba(17, 17, 19, 0.06);
+  --border-subtle: #e4e4e7;
+  --border-strong: #c8c8ce;
+  --shadow-color: rgba(17, 17, 19, 0.16);
 }
 
-html.light-mode {
-  --bg-canvas: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #f1f5f9;
-  --bg-footer: #eef2f6;
-  --text-ink: #0f172a;
-  --text-muted: #475569;
-  --accent: #4d7c0f;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(77, 124, 15, 0.12);
-  --secondary: #0369a1;
-  --secondary-ink: #ffffff;
-  --secondary-soft: rgba(3, 105, 161, 0.12);
-  --border-subtle: #cbd5e1;
-  --border-strong: #94a3b8;
+html.dark-mode {
+  color-scheme: dark;
+  --bg-canvas: #0d0e10;
+  --bg-surface: #15161a;
+  --bg-surface-alt: #1c1d22;
+  --bg-footer: #0a0b0d;
+  --text-ink: #ededef;
+  --text-muted: #a0a0a8;
+  --accent: #4cd3b4;
+  --accent-ink: #06140f;
+  --accent-soft: rgba(76, 211, 180, 0.14);
+  --secondary: #a0a0a8;
+  --secondary-ink: #0d0e10;
+  --secondary-soft: rgba(255, 255, 255, 0.06);
+  --border-subtle: #24262c;
+  --border-strong: #363944;
+  --shadow-color: rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light-mode) {
+    color-scheme: dark;
+    --bg-canvas: #0d0e10;
+    --bg-surface: #15161a;
+    --bg-surface-alt: #1c1d22;
+    --bg-footer: #0a0b0d;
+    --text-ink: #ededef;
+    --text-muted: #a0a0a8;
+    --accent: #4cd3b4;
+    --accent-ink: #06140f;
+    --accent-soft: rgba(76, 211, 180, 0.14);
+    --secondary: #a0a0a8;
+    --secondary-ink: #0d0e10;
+    --secondary-soft: rgba(255, 255, 255, 0.06);
+    --border-subtle: #24262c;
+    --border-strong: #363944;
+    --shadow-color: rgba(0, 0, 0, 0.55);
+  }
 }
 
 @theme inline {
@@ -54,7 +82,7 @@ html.light-mode {
   --color-line-strong: var(--border-strong);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
@@ -85,7 +113,7 @@ input:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 input:focus,
@@ -94,20 +122,70 @@ textarea:focus {
   border-color: var(--accent);
 }
 
-/* Bento card */
-.bento-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+/* Hero portrait runs off the right edge of the 80rem container on desktop */
+@media (min-width: 1024px) {
+  .bleed-right {
+    margin-right: calc(-1 * max(1.5rem, (100vw - 80rem) / 2 + 1.5rem));
+  }
 }
 
-.bento-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+/* Project "browser" frame: tinted, layered shadow (near-invisible in dark) */
+.frame-shadow {
+  box-shadow:
+    0 1px 2px var(--shadow-color),
+    0 28px 56px -28px var(--shadow-color);
+}
+
+/* Faint dot grid used behind demos and the map */
+.dot-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ---------------------------------- Motion --------------------------------- */
+/* Entrances: ease-out-quint, 600-900ms. Reduced motion renders final state. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.settle {
+  animation: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal: <Reveal> sets data-shown when the block enters the viewport */
+.reveal {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduced-motion) .reveal:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 /* Reduced motion: user toggle + OS preference */
