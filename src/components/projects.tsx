@@ -48,7 +48,7 @@ function ProjectCard({ project }: { project: Project }) {
           <button
             type="button"
             onClick={() => ui.openOverlay({ kind: "case", id: project.id })}
-            className="touch-target inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
+            className="touch-target inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
           >
             <span>Architecture &amp; Details</span>
             <span aria-hidden="true">→</span>
@@ -58,7 +58,7 @@ function ProjectCard({ project }: { project: Project }) {
           href={project.repo}
           target="_blank"
           rel="noopener noreferrer"
-          className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-alt px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-accent"
+          className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-alt px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent"
         >
           <span>Source Code</span>
           <span aria-hidden="true">↗</span>
@@ -127,9 +127,9 @@ export function Projects() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => selectCategory(value)}
-                    className={`touch-target rounded-xl border px-4 py-2.5 text-xs transition-colors ${
+                    className={`touch-target rounded-xl border px-4 py-2.5 text-sm transition-colors ${
                       active
-                        ? "border-accent bg-accent font-semibold text-accent-ink"
+                        ? "border-ink bg-ink font-semibold text-canvas"
                         : "border-line bg-surface font-medium text-ink-muted hover:text-ink"
                     }`}
                   >
@@ -146,7 +146,7 @@ export function Projects() {
         ) : (
           <>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5">
-              <p role="status" aria-live="polite" className="text-xs text-ink">
+              <p role="status" aria-live="polite" className="text-sm text-ink">
                 Showing <strong className="font-semibold">{visible.length}</strong> of{" "}
                 <strong className="font-semibold">{projects.length}</strong> curated projects
                 {skill && (
@@ -160,7 +160,7 @@ export function Projects() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="touch-target inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface-alt px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent"
+                  className="touch-target inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface-alt px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-accent"
                 >
                   <span>Reset filter</span>
                   <span aria-hidden="true">×</span>

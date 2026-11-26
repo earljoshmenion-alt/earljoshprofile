@@ -4,7 +4,7 @@ import { profile, sections } from "@/content/profile";
 import { useUI } from "./ui-provider";
 
 const chip =
-  "touch-target inline-flex items-center justify-center rounded-xl border border-line bg-surface-alt px-3.5 py-2 text-xs font-semibold text-ink transition-colors";
+  "touch-target inline-flex items-center justify-center rounded-xl border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink transition-colors";
 const row =
   "touch-target flex w-full items-center justify-between rounded-xl border border-line bg-surface-alt px-3.5 py-2.5 font-medium text-ink transition-colors hover:border-accent";
 
@@ -24,7 +24,7 @@ export function Footer() {
               </span>
               <div>
                 <div className="font-display text-lg font-bold tracking-tight text-ink">{profile.name}</div>
-                <p className="text-xs text-ink-muted">BSIS Graduate • Web Developer</p>
+                <p className="text-sm text-ink-muted">BSIS Graduate • Web Developer</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -32,7 +32,7 @@ export function Footer() {
                 <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
                 <span>Open to work</span>
               </span>
-              <span className="text-xs text-ink-muted">{profile.region}</span>
+              <span className="text-sm text-ink-muted">{profile.region}</span>
             </div>
           </div>
 
@@ -67,7 +67,7 @@ export function Footer() {
           {/* Direct connect */}
           <div className="space-y-3.5">
             <h2 className="text-xs font-semibold tracking-wider text-ink uppercase">Direct Connect</h2>
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2 text-sm">
               <button type="button" onClick={() => ui.copy(profile.email, "Email address")} className={row}>
                 <span className="truncate">{profile.email}</span>
                 <span className="ml-2 shrink-0 text-ink-muted">Copy</span>
@@ -84,7 +84,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-xs text-ink-muted sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center text-sm text-ink-muted sm:flex-row sm:text-left">
           <div>
             © 2026 {profile.name} • Built with Next.js, Tailwind CSS &amp; WCAG 2.2 AA+ accessibility.
           </div>

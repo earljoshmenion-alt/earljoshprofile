@@ -107,7 +107,7 @@ export function Header() {
 
             <a
               href="#contact"
-              className="touch-target hidden items-center justify-center rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-accent-ink transition-opacity hover:opacity-90 sm:inline-flex"
+              className="touch-target hidden items-center justify-center rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-canvas transition-opacity hover:opacity-90 sm:inline-flex"
             >
               Hire Me →
             </a>

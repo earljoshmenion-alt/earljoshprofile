@@ -141,8 +141,8 @@ export const softSkills = [
 ];
 
 export const spokenLanguages = [
-  { code: "EN", name: "English", level: "Fluent", tone: "accent" as const },
-  { code: "TL", name: "Tagalog", level: "Fluent", tone: "secondary" as const },
+  { code: "EN", name: "English", level: "Fluent" },
+  { code: "TL", name: "Tagalog", level: "Fluent" },
 ];
 
 export const sections = [

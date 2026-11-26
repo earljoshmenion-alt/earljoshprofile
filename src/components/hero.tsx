@@ -26,7 +26,7 @@ export function Hero() {
               >
                 {profile.name}
               </h1>
-              <p className="font-display text-xl font-semibold tracking-[-0.01em] text-secondary sm:text-2xl">
+              <p className="font-display text-xl font-semibold tracking-[-0.01em] text-ink sm:text-2xl">
                 Web developer who builds fast, accessible sites and practical web systems.
               </p>
             </div>
@@ -83,7 +83,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <dl className="space-y-2 text-xs">
+              <dl className="space-y-2 text-sm">
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-alt p-3">
                   <dt className="font-medium text-ink-muted">Core Stack</dt>
                   <dd className="text-right font-semibold text-ink">React • Vue • Python • SQL</dd>

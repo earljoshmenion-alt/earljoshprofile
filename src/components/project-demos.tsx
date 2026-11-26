@@ -6,6 +6,10 @@ import { useUI } from "./ui-provider";
 
 // Small, self-contained UI demos shown inside project cards.
 // They illustrate each product's interface; they are not wired to real data.
+// Buttons here stay neutral on purpose: lime is reserved for the page's main actions.
+
+const demoButton =
+  "touch-target shrink-0 rounded-lg border border-line-strong bg-surface-alt px-3.5 py-2 font-mono text-xs font-bold whitespace-nowrap text-ink transition-colors hover:border-accent disabled:opacity-60";
 
 const branches = {
   surigao: {
@@ -28,8 +32,8 @@ function ComegDemo() {
 
   return (
     <div className="space-y-3 rounded-xl border border-line bg-surface-alt p-4">
-      <div className="flex items-center justify-between gap-2">
-        <div className="inline-flex rounded-lg border border-line bg-surface p-1" role="group" aria-label="Branch">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex rounded-lg border border-line bg-surface p-1 sm:inline-flex" role="group" aria-label="Branch">
           {(Object.keys(branches) as BranchKey[]).map((key) => {
             const active = key === branch;
             return (
@@ -38,8 +42,8 @@ function ComegDemo() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setBranch(key)}
-                className={`touch-target rounded-md px-3 py-1.5 font-mono text-xs ${
-                  active ? "bg-accent font-bold text-accent-ink" : "font-medium text-ink-muted hover:text-ink"
+                className={`touch-target flex-1 rounded-md px-3 py-1.5 font-mono text-xs whitespace-nowrap sm:flex-none ${
+                  active ? "bg-ink font-bold text-canvas" : "font-medium text-ink-muted hover:text-ink"
                 }`}
               >
                 {branches[key].label}
@@ -47,7 +51,10 @@ function ComegDemo() {
             );
           })}
         </div>
-        <span className="font-mono text-[11px] font-semibold text-secondary">Live Console</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold whitespace-nowrap text-secondary">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+          Live Console
+        </span>
       </div>
       <div aria-live="polite" className="rounded-lg border border-line bg-surface p-3 font-mono text-xs">
         <div className="font-bold text-ink">{current.ticket}</div>
@@ -72,45 +79,40 @@ function TtsDemo() {
   };
 
   const bars = [
-    { height: "h-3", color: "bg-secondary", delay: "0ms" },
-    { height: "h-5", color: "bg-accent", delay: "150ms" },
-    { height: "h-2.5", color: "bg-secondary", delay: "300ms" },
+    { height: "h-3", delay: "0ms" },
+    { height: "h-5", delay: "150ms" },
+    { height: "h-2.5", delay: "300ms" },
   ];
 
   return (
     <div className="space-y-2.5 rounded-xl border border-line bg-surface-alt p-4">
-      <div className="flex items-center justify-between font-mono text-xs">
+      <div className="flex items-center justify-between gap-2 font-mono text-xs">
         <span className="font-semibold text-ink">ELEVENLABS VOICE QUEUE</span>
         <span
           aria-live="polite"
-          className={`rounded px-2 py-0.5 text-[11px] font-bold ${
-            speaking ? "bg-secondary-soft text-ink" : "bg-accent-soft text-ink"
+          className={`rounded px-2 py-0.5 text-[11px] font-bold text-ink ${
+            speaking ? "bg-secondary-soft" : "bg-accent-soft"
           }`}
         >
           {speaking ? "SPEAKING" : "READY"}
         </span>
       </div>
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3 font-mono text-xs">
-        <div className="min-w-0">
-          <div className="truncate font-bold text-ink">MENION, EARL JOSH G.</div>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3 font-mono text-xs">
+        <div className="min-w-[11rem] flex-1">
+          <div className="font-bold text-ink">MENION, EARL JOSH G.</div>
           <div className="mt-0.5 text-[11px] text-ink-muted">BS Information Systems • Queue #01</div>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2.5">
           <div className="flex h-5 items-end gap-1" aria-hidden="true">
             {bars.map((bar, i) => (
               <span
                 key={i}
                 style={{ animationDelay: bar.delay }}
-                className={`w-1 rounded-full ${bar.height} ${bar.color} ${speaking ? "voice-bar-live" : ""}`}
+                className={`w-1 rounded-full bg-secondary ${bar.height} ${speaking ? "voice-bar-live" : "opacity-60"}`}
               />
             ))}
           </div>
-          <button
-            type="button"
-            onClick={play}
-            disabled={speaking}
-            className="touch-target rounded-lg bg-secondary px-3 py-2 text-xs font-bold text-secondary-ink hover:opacity-90 disabled:opacity-60"
-          >
+          <button type="button" onClick={play} disabled={speaking} className={demoButton}>
             Test ▶
           </button>
         </div>
@@ -132,18 +134,14 @@ function EhydroDemo() {
 
   return (
     <div className="rounded-xl border border-line bg-surface-alt p-4">
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-line bg-surface p-3 font-mono text-xs">
-        <div>
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3 font-mono text-xs">
+        <div className="min-w-0">
           <div className="font-bold text-ink">AquaPure Station • Kitcharao</div>
           <div aria-live="polite" className="mt-0.5 text-[11px] text-ink-muted">
             Status: {current.status}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setStep((s) => (s + 1) % ehydroSteps.length)}
-          className="touch-target rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-accent-ink hover:opacity-90"
-        >
+        <button type="button" onClick={() => setStep((s) => (s + 1) % ehydroSteps.length)} className={demoButton}>
           {current.action}
         </button>
       </div>

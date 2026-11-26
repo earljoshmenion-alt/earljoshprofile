@@ -46,7 +46,7 @@ export function Contact() {
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="touch-target inline-flex items-center justify-between rounded-xl bg-accent px-4 py-3 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90 sm:col-span-8 sm:text-sm"
+                    className="touch-target inline-flex items-center justify-between rounded-xl border border-line-strong bg-surface-alt px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent sm:col-span-8"
                   >
                     <span className="truncate">{profile.email}</span>
                     <span aria-hidden="true" className="ml-2 shrink-0">
@@ -56,7 +56,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={() => ui.copy(profile.email, "Email address")}
-                    className="touch-target inline-flex items-center justify-center rounded-xl border border-line bg-surface-alt px-3 py-3 text-xs font-semibold text-ink transition-colors hover:border-accent sm:col-span-4"
+                    className="touch-target inline-flex items-center justify-center rounded-xl border border-line bg-surface-alt px-3 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent sm:col-span-4"
                   >
                     Copy Email
                   </button>
@@ -65,10 +65,10 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => ui.copy(profile.phone, "Phone number")}
-                  className="touch-target inline-flex w-full items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-xs font-medium text-ink transition-colors hover:border-accent sm:text-sm"
+                  className="touch-target inline-flex w-full items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-accent"
                 >
                   <span>{profile.phone}</span>
-                  <span className="text-xs text-ink-muted">Copy Phone</span>
+                  <span className="text-sm text-ink-muted">Copy Phone</span>
                 </button>
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -76,7 +76,7 @@ export function Contact() {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="touch-target inline-flex items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-xs font-semibold text-ink transition-colors hover:border-accent"
+                    className="touch-target inline-flex items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent"
                   >
                     <span>GitHub</span>
                     <span aria-hidden="true">↗</span>
@@ -84,7 +84,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={() => ui.openOverlay({ kind: "resume" })}
-                    className="touch-target inline-flex items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-xs font-semibold text-ink transition-colors hover:border-secondary"
+                    className="touch-target inline-flex items-center justify-between rounded-xl border border-line bg-surface-alt px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-secondary"
                   >
                     <span>Download / Print CV</span>
                     <span aria-hidden="true">↗</span>
@@ -100,13 +100,13 @@ export function Contact() {
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-ink-muted">
+                    <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-ink-muted">
                       Your Name
                     </label>
                     <input id="contact-name" name="name" type="text" required autoComplete="name" placeholder="Jane Doe" className={`${field} min-h-[44px]`} />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="mb-1.5 block text-xs font-medium text-ink-muted">
+                    <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-ink-muted">
                       Your Email
                     </label>
                     <input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="jane@company.com" className={`${field} min-h-[44px]`} />
@@ -114,7 +114,7 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-msg" className="mb-1.5 block text-xs font-medium text-ink-muted">
+                  <label htmlFor="contact-msg" className="mb-1.5 block text-sm font-medium text-ink-muted">
                     Message
                   </label>
                   <textarea
@@ -129,7 +129,7 @@ export function Contact() {
 
                 <button
                   type="submit"
-                  className="touch-target inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90 sm:text-sm"
+                  className="touch-target inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
                 >
                   <span>Compose Email</span>
                   <span aria-hidden="true">→</span>

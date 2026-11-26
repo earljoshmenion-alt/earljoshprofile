@@ -42,7 +42,7 @@ export function About() {
                 {interests.map((item) => (
                   <div key={item.title} className="py-3">
                     <div className="font-semibold text-ink">{item.title}</div>
-                    <p className="mt-0.5 text-xs text-ink-muted">{item.body}</p>
+                    <p className="mt-0.5 text-sm text-ink-muted">{item.body}</p>
                   </div>
                 ))}
               </div>
